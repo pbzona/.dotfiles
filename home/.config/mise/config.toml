@@ -21,7 +21,7 @@ rust = "1.85"
 
 # Package Managers & Build Tools (version-sensitive)
 "npm:pnpm" = "12"
-uv = "0.11"
+uv = "0.13"
 
 # JS/TS Tooling (version-sensitive)
 biome = "latest"

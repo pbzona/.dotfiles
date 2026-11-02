@@ -71,6 +71,34 @@ This kills every attached session, so save your work first.
 
 Windows are numbered from `1`, and indices renumber when a window closes.
 
+Inside the session switcher:
+
+| Key | Action |
+| --- | --- |
+| `enter` | Switch to the selection |
+| `ctrl-r` | Rename the selected session |
+| `alt-bspace` | Kill the selected session |
+| `ctrl-w` | Switch to window mode |
+| `ctrl-e` | New window from a directory under `$PWD` |
+| `ctrl-x` | New window from a directory under `~/.config` |
+| `ctrl-f` | New window from a zoxide path |
+| `ctrl-t` | Tree mode (preview) |
+| `ctrl-b` | Back to the session list |
+| `ctrl-u` / `ctrl-d` | Scroll the preview |
+| `?` | Toggle preview |
+
+Sessionx needs two things stock macOS does not provide, both handled in this repo:
+
+- `bash` 4+ — `packages/Brewfile` has `brew "bash"`. The plugin uses associative arrays, so macOS `/bin/bash` 3.2 silently corrupts its options (surfaces as `unsupported key: false` from fzf).
+- An explicit binding — `sessionx.sh` reads `@sessionx-fzf-builtin-tmux` only at plugin load, so at runtime it always falls back to `fzf-tmux`, which rejects fzf's `--tmux` (fzf >= 0.53) and fails silently. `.tmux.conf` rebinds `prefix o` after the TPM line with `FZF_BUILTIN_TMUX=on` for that invocation only, so nothing leaks into the server environment.
+
+Both are upstream bugs, still open:
+
+- [#165 Some options are ignored](https://github.com/omerxx/tmux-sessionx/issues/165) — the option-propagation bug
+- [#163](https://github.com/omerxx/tmux-sessionx/issues/163) — bash 3.2 associative arrays
+- [#166 SessionX window flashes and disappears](https://github.com/omerxx/tmux-sessionx/issues/166) — the symptom both bugs produce
+- [#118 fzf-tmux superseded by fzf `--tmux`](https://github.com/omerxx/tmux-sessionx/issues/118) — the design-level fix
+
 ## Copy mode
 
 Vi-style keys (`mode-keys vi`), `prefix` `[` to enter.

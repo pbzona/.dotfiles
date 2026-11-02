@@ -163,6 +163,8 @@ Hey... \*lowers sunglasses\* I use neovim, you know. It's a pretty basic LazyVim
 ### tmux
 I've actually been using tmux for a while so this one is pretty comprehensive. Having experimented with Zellij (which is also very cool!) I still find that I prefer tmux.
 
+Full keymap and session-persistence details: [TMUX.md](docs/TMUX.md).
+
 ### Herdr
 Herdr is tracked as an optional tmux alternative. Its config keeps the same `Ctrl-Space` prefix, Vim-style pane movement, tab shortcuts, and pane split workflow without changing the tmux setup. Install Herdr separately, run `dot link`, and reload it with `herdr server reload-config`.
 

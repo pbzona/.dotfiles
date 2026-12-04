@@ -43,7 +43,10 @@ OS=$(detect_os)
 
 export VISUAL="nvim"
 export EDITOR="nvim"
-export TERM="tmux-256color"
+# Do NOT export TERM here. This runs before tmux starts, so tmux would read the client
+# TERM as tmux-256color instead of the real terminal (xterm-ghostty), losing capabilities
+# it cannot then detect - notably OSC 8 hyperlinks, which breaks cmd+click on links.
+# tmux sets TERM=tmux-256color inside panes itself via `default-terminal`.
 
 export GITHUBUSER="pbzona"
 

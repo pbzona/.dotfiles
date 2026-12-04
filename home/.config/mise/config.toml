@@ -11,7 +11,7 @@
 
 [tools]
 # Core Runtimes/Languages
-bun = "latest"
+bun = "1.4.5"
 elixir = "latest"
 erlang = "latest"
 go = "1.25"

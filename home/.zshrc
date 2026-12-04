@@ -124,7 +124,6 @@ setopt extended_glob null_glob
 path=(
   $HOME/.local/bin
   $HOME/bin
-  $HOME/.opencode/bin
   $HOME/.local/share
   $DOTFILES/bin
   $DOTFILES/scripts

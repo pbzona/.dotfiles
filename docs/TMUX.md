@@ -27,13 +27,13 @@ Snapshots live in `~/.local/share/tmux/resurrect/` (`last` symlinks the newest).
 - Sessions, windows, panes, layout, and each pane's working directory.
 - Visible pane contents (`@resurrect-capture-pane-contents on`).
 - Programs, per `@resurrect-processes`:
-  - Configured: `opencode`, `fx`
+  - Configured: `fx`
   - Built-in defaults: `vi vim view nvim emacs man less more tail top htop irssi weechat mutt`
   - Custom list *appends* to the defaults, it does not replace them.
 
 ### What does not get restored
 
-- Interactive state: `opencode` opens a fresh TUI (no prior conversation), nvim reopens the file but not unsaved buffers.
+- Interactive state: nvim reopens the file but not unsaved buffers.
 - Processes started by absolute path (e.g. `/opt/homebrew/bin/nvim`) — matching is anchored to the command word. Use `"~nvim"` in `@resurrect-processes` if that matters.
 - Deliberately excluded: arbitrary `node` / `npm start` processes (port conflicts, restarting servers on every tmux start).
 

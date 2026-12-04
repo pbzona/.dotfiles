@@ -115,3 +115,4 @@ cask "font-lilex-nerd-font"
 # Optional: Package manager tools
 brew "bash"
 brew "python-setuptools"
+brew "awscli"

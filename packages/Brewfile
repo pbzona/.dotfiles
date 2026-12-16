@@ -51,7 +51,6 @@ brew "htop"
 brew "mtr"            # Network diagnostic
 brew "nmap"
 brew "telnet"
-brew "tldr"           # Simplified man pages
 
 # Docker & Containers
 brew "docker"
@@ -60,9 +59,7 @@ brew "docker"
 brew "doctl"          # DigitalOcean CLI
 brew "flyctl"         # Fly.io CLI
 brew "railway"        # Railway CLI
-brew "vercel-cli"     # Vercel CLI
 brew "helm"           # Kubernetes package manager
-brew "derailed/k9s/k9s"  # Kubernetes TUI
 
 # API & Web Tools
 brew "grpcurl"
@@ -70,7 +67,6 @@ brew "httpstat"
 brew "mkcert"         # Local SSL certificates
 brew "xh"             # HTTP client (modern curl/httpie)
 brew "caddy"          # Web server
-brew "stripe/stripe-cli/stripe"
 
 # Productivity & Development
 brew "act"            # Run GitHub Actions locally

@@ -45,7 +45,7 @@ Defined in `packages/apt.txt`. These are the apt equivalents of the macOS Brewfi
 | Shell | zsh, tmux, fzf, zoxide |
 | Editor | neovim |
 | File/text | bat, fd-find, ripgrep, jq, tree |
-| System | btop, htop, mtr-tiny, nmap, telnet, tldr, lsof |
+| System | btop, htop, mtr-tiny, nmap, telnet, lsof |
 | Docker | docker.io |
 | Data | redis-tools, sqlite3 |
 | Network | dnsmasq, lftp |

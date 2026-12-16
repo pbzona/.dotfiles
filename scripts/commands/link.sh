@@ -81,9 +81,12 @@ EOF
       echo "  $line"
     done
     echo ""
+    info "Would symlink $DOTFILES/dot -> ~/.local/bin/dot"
     warn "DRY RUN complete - No changes were made"
   else
     if $stow_cmd; then
+      mkdir -p "$HOME/.local/bin"
+      ln -sf "$DOTFILES/dot" "$HOME/.local/bin/dot"
       success "Dotfiles linked successfully!"
       echo ""
       info "Configuration files are now symlinked to:"

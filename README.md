@@ -5,18 +5,18 @@ These are the files that make me better at using the computer.
 ## ⚡ Quick Start
 
 ```bash
-# Clone the repo
+# Clone the repo (any path works; ~/.dotfiles is conventional)
 git clone <repo-url> ~/.dotfiles
 cd ~/.dotfiles
 
 # Preview setup (dry run)
 ./dot setup --dry-run
 
-# Run full setup
+# Run full setup (also links the dot CLI into ~/.local/bin)
 ./dot setup
 
-# Verify everything works
-./dot doctor
+# Restart your terminal, then verify everything works
+dot doctor
 ```
 
 ## 🎮 The `dot` CLI

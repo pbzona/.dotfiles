@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+DOTFILES="${DOTFILES:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 source "$DOTFILES/scripts/lib.sh"
 
 if [[ $# -lt 1 ]]; then

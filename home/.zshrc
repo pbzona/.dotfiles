@@ -8,8 +8,19 @@
 # Start profiling shell init
 [[ ! -z "$PROFILE_ZSH" ]] && zmodload zsh/zprof
 
+# Resolve the dotfiles repo root from this file, including through the stow symlink
+_dotfiles_source="${(%):-%x}"
+while [[ -L "$_dotfiles_source" ]]; do
+  _dotfiles_link="$(readlink "$_dotfiles_source")"
+  [[ "$_dotfiles_link" != /* ]] && _dotfiles_link="$(dirname "$_dotfiles_source")/$_dotfiles_link"
+  _dotfiles_source="$_dotfiles_link"
+done
+DOTFILES="$(cd "$(dirname "$_dotfiles_source")/.." && pwd)"
+export DOTFILES
+unset _dotfiles_source _dotfiles_link
+
 # Need this for some os-specific settings
-source $HOME/.dotfiles/scripts/lib.sh
+source "$DOTFILES/scripts/lib.sh"
 OS=$(detect_os)
 
 # Searchable sections:
@@ -66,7 +77,6 @@ export KUBECONFIG=~/.kube/k3s.yaml
 # =============================================================================
 
 export PROJECTS="$HOME/Projects"
-export DOTFILES="$HOME/.dotfiles"
 
 
 # =============================================================================

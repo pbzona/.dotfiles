@@ -32,7 +32,7 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 alias back="cd -"
 alias proj="cd $PROJECTS"
-alias dot="cd $DOTFILES"
+alias dotfiles="cd $DOTFILES"
 
 # fnm
 alias nvm="fnm"

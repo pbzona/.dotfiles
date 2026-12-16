@@ -61,21 +61,18 @@ EOF
     echo "  Fix: chsh -s \$(which zsh)"
   fi
 
-  if [[ -f "$HOME/.zshrc" ]]; then
-    if [[ -L "$HOME/.zshrc" ]]; then
-      success ".zshrc is symlinked"
-      local target=$(readlink "$HOME/.zshrc")
-      # Check if symlink target exists (handles both absolute and relative paths)
-      if [[ -e "$HOME/.zshrc" ]]; then
-        echo "  → $target"
-      else
-        error ".zshrc points to missing file: $target"
-        has_issues=true
-      fi
+  if [[ -L "$HOME/.zshrc" ]]; then
+    success ".zshrc is symlinked"
+    local target=$(readlink "$HOME/.zshrc")
+    if [[ -e "$HOME/.zshrc" ]]; then
+      echo "  → $target"
     else
-      warn ".zshrc exists but is not a symlink"
-      echo "  Consider backing up and running: dot link"
+      error ".zshrc points to missing file: $target"
+      has_issues=true
     fi
+  elif [[ -f "$HOME/.zshrc" ]]; then
+    warn ".zshrc exists but is not a symlink"
+    echo "  Consider backing up and running: dot link"
   else
     error ".zshrc not found"
     has_issues=true
@@ -170,6 +167,13 @@ EOF
     echo "  Add to ~/.zshrc: export PATH=\"\$HOME/.local/bin:\$PATH\""
   fi
 
+  if command -v dot &> /dev/null; then
+    success "dot CLI available: $(command -v dot)"
+  else
+    warn "dot CLI not on PATH"
+    echo "  Run: ln -sf \"$DOTFILES/dot\" \"$HOME/.local/bin/dot\""
+  fi
+
   if command -v mise &> /dev/null; then
     if mise env &> /dev/null; then
       success "mise environment configured"
@@ -204,21 +208,18 @@ EOF
       name=".config/$(basename "$config")"
     fi
 
-    if [[ -e "$config" ]]; then
-      if [[ -L "$config" ]]; then
-        local target=$(readlink "$config")
-        # Check if the symlink itself is valid (handles both absolute and relative paths)
-        if [[ -e "$config" ]]; then
-          success "$name → linked correctly"
-        else
-          error "$name → broken link (target missing)"
-          has_issues=true
-          echo "  Target: $target"
-        fi
+    if [[ -L "$config" ]]; then
+      local target=$(readlink "$config")
+      if [[ -e "$config" ]]; then
+        success "$name → linked correctly"
       else
-        warn "$name exists but is not a symlink"
-        echo "  Location: $config"
+        error "$name → broken link (target missing)"
+        has_issues=true
+        echo "  Target: $target"
       fi
+    elif [[ -e "$config" ]]; then
+      warn "$name exists but is not a symlink"
+      echo "  Location: $config"
     else
       warn "$name not found"
       echo "  Run: dot link"

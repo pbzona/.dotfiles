@@ -16,6 +16,7 @@ brew "openssl"
 # Shell & Terminal
 brew "zsh"
 brew "tmux"
+brew "stow"           # Symlink dotfiles
 brew "fzf"            # Fuzzy finder
 brew "zoxide"         # Smart directory jumper
 cask "wezterm"        # Terminal emulator

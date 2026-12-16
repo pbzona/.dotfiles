@@ -4,7 +4,7 @@
 set -e
 
 if [[ -z $DOTFILES ]]; then
-  DOTFILES="$HOME/.dotfiles"
+  DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 fi
 
 STATIC_DIR="$DOTFILES/static"

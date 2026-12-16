@@ -4,8 +4,30 @@
 
 set -e
 
-DOTFILES="$HOME/.dotfiles"
+# Resolve the dotfiles repo root from this script's real location so the CLI
+# works from any clone path and when invoked through a symlink (e.g. ~/.local/bin/dot).
+_dot_source="${BASH_SOURCE[0]}"
+while [[ -L "$_dot_source" ]]; do
+  _dot_dir="$(cd -P "$(dirname "$_dot_source")" && pwd)"
+  _dot_source="$(readlink "$_dot_source")"
+  [[ "$_dot_source" != /* ]] && _dot_source="$_dot_dir/$_dot_source"
+done
+_dot_dir="$(cd -P "$(dirname "$_dot_source")" && pwd)"
+
+if [[ -d "$_dot_dir/scripts/commands" ]]; then
+  DOTFILES="$_dot_dir"
+else
+  DOTFILES="${DOTFILES:-$HOME/.dotfiles}"
+fi
+export DOTFILES
 COMMANDS_DIR="$DOTFILES/scripts/commands"
+unset _dot_source _dot_dir
+
+if [[ ! -d "$COMMANDS_DIR" ]]; then
+  echo "dot: command scripts not found at $COMMANDS_DIR" >&2
+  echo "Set DOTFILES to your dotfiles repository path." >&2
+  exit 1
+fi
 
 # Colors for output
 RED='\033[0;31m'

@@ -64,8 +64,8 @@ EOF
       info "Updating Homebrew..."
       if $dry_run; then
         info "Would run: brew update && brew upgrade && brew cleanup"
-        if [[ -f "$DOTFILES/Brewfile" ]]; then
-          info "Would run: brew bundle check --file=$DOTFILES/Brewfile"
+        if [[ -f "$DOTFILES/packages/Brewfile" ]]; then
+          info "Would run: brew bundle check --file=$DOTFILES/packages/Brewfile"
         fi
       else
         brew update

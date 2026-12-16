@@ -97,6 +97,15 @@ EOF
     success "Created ~/.local directories"
   fi
 
+  # Make the dot CLI available on PATH
+  info "Installing dot CLI..."
+  if $dry_run; then
+    info "Would symlink $DOTFILES/dot -> ~/.local/bin/dot"
+  else
+    ln -sf "$DOTFILES/dot" "$HOME/.local/bin/dot"
+    success "dot CLI linked to ~/.local/bin/dot"
+  fi
+
   # Install Homebrew (macOS only)
   if [[ $OS == "macos" ]]; then
     info "Checking Homebrew installation..."
@@ -117,10 +126,14 @@ EOF
     if [[ -f "$DOTFILES/packages/Brewfile" ]]; then
       info "Installing packages from Brewfile..."
       if $dry_run; then
-        cd "$DOTFILES/packages"
-        brew bundle list --all | while IFS= read -r line; do
-          echo "  Would install: $line"
-        done
+        if command -v brew &> /dev/null; then
+          cd "$DOTFILES/packages"
+          brew bundle list --all | while IFS= read -r line; do
+            echo "  Would install: $line"
+          done
+        else
+          info "Would install packages listed in $DOTFILES/packages/Brewfile after Homebrew is available"
+        fi
       else
         cd "$DOTFILES/packages"
         brew bundle install
@@ -131,14 +144,12 @@ EOF
 
   # Install apt packages (Linux only)
   if [[ $OS == "linux" ]]; then
-    # Sudo check
-    if ! sudo -n true 2>/dev/null; then
+    # Sudo check (skip prompting during dry run)
+    if ! $dry_run && ! sudo -n true 2>/dev/null; then
       info "Root privileges required for apt operations"
       if ! sudo true; then
         error "Cannot obtain sudo - aborting package installation"
-        if ! $dry_run; then
-          exit 1
-        fi
+        exit 1
       fi
     fi
 

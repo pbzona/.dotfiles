@@ -34,9 +34,6 @@ alias back="cd -"
 alias proj="cd $PROJECTS"
 alias dotfiles="cd $DOTFILES"
 
-# fnm
-alias nvm="fnm"
-
 # pnpm
 alias pnpx="pnpm dlx"
 

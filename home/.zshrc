@@ -36,7 +36,6 @@ OS=$(detect_os)
 #   config.sourcing
 #   config.functions
 #   config.mise / config.tools
-#   config.fnm
 #   config.pnpm
 #   config.bun
 #   config.neovim
@@ -209,20 +208,6 @@ function killport() { lsof -i TCP:$1 | grep LISTEN | awk '{print $2}' | xargs ki
 if [[ -f "$HOME/.local/bin/mise" ]]; then
   eval "$(~/.local/bin/mise activate zsh)"
 fi
-
-# =============================================================================
-# FNM
-# config.fnm
-# =============================================================================
-
-# Need this in order for VS Code to properly switch binary versions, otherwise would use mise
-if [[ "$OS" == "macos" ]]; then
-  FNM_PATH="/opt/homebrew/opt/fnm/bin"
-  if [ -d "$FNM_PATH" ]; then
-    eval "`fnm env`"
-  fi
-fi
-
 
 # =============================================================================
 # NEOVIM
